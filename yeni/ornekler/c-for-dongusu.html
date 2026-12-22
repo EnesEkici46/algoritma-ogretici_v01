@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="tr" data-tema="acik">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f2f2f7">
+<meta name="description" content="C dilinde for döngüsünün başlangıç, koşul ve artış adımlarını 3’ün katlarını toplayan çözümlü bir örnekle öğren.">
+<title>C’de for Döngüsü · Algoritma Atölyesi</title>
+<link rel="canonical" href="https://ekici.tech/algoritma/ornekler/c-for-dongusu">
+<link rel="icon" href="../atolye-simge.png" type="image/png">
+<script src="../cekirdek/tema-ilk.js"></script>
+<link rel="stylesheet" href="../stil/jetonlar.css">
+<link rel="stylesheet" href="../stil/atolye-zemini.css">
+<link rel="stylesheet" href="../stil/acik-ornek.css">
+</head>
+<body>
+<main class="ornek-sayfa">
+ <a class="ornek-marka" href="../"><img src="../atolye-simge.png" width="32" height="32" alt="">Algoritma Atölyesi</a>
+ <article class="ornek-makale">
+  <h1>C’de for döngüsü</h1>
+  <p><code>for</code> döngüsünde başlangıç bir kez çalışır. Koşul her turdan önce, artış ise her turdan sonra çalışır.</p>
+  <h2>Soru</h2>
+  <p>Aşağıdaki program 3’ün hangi katlarını toplar ve ekrana ne yazar?</p>
+  <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int toplam = 0;
+
+    for (int i = 3; i &lt;= 12; i += 3) {
+        toplam += i;
+    }
+
+    printf("%d\n", toplam);
+    return 0;
+}</code></pre>
+  <h2>Çıktı</h2>
+  <pre><samp>30</samp></pre>
+  <h2>Çözüm</h2>
+  <ol>
+   <li><code>i</code>, <code>3</code> ile başlar. Her turun sonunda <code>3</code> artar.</li>
+   <li><code>i &lt;= 12</code> koşulu <code>3</code>, <code>6</code>, <code>9</code> ve <code>12</code> için sağlanır. Bu dört sayının toplamı <code>30</code> olur.</li>
+   <li><code>i</code> değeri <code>15</code> olunca koşul sağlanmaz. <code>printf</code> döngü bittikten sonra bir kez çalışır.</li>
+  </ol>
+  <nav class="ornek-alt" aria-label="Alıştırmaya devam et">
+   <a class="ornek-cta" href="../#/serbest">Kodu atölyede dene</a>
+   <a href="c-cikti-tahmin-sorulari">C çıktı tahmin soruları</a>
+   <a href="c-printf-cikti-tahmini">printf çıktı tahmini</a>
+  </nav>
+ </article>
+</main>
+</body>
+</html>

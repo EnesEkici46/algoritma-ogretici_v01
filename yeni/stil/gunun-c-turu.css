@@ -1,0 +1,148 @@
+.gunluk-davet {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  border: 1px solid color-mix(in srgb, #2e7d5b 40%, var(--cizgi));
+  border-radius: var(--r-ic);
+  background: linear-gradient(110deg, color-mix(in srgb, #2e7d5b 18%, var(--kart)), var(--kart));
+  color: var(--yazi);
+}
+.gunluk-davet:hover { border-color: #2e7d5b; text-decoration: none; }
+.gunluk-davet-simge {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  height: 40px;
+  border-radius: 9px;
+  background: #0e3b2e;
+  color: #d6f7e8;
+  font: 700 1.1rem var(--fm);
+}
+.gunluk-davet-yazi { flex: 1; }
+.gunluk-davet-yazi b, .gunluk-davet-yazi small { display: block; }
+.gunluk-davet-yazi small { color: var(--soluk); }
+.gunluk-tur {
+  --tur-vurgu: #2e7d5b;
+  --tur-acik: #d6f7e8;
+  --tur-koyu: #0e3b2e;
+  max-width: 1060px;
+  margin-inline: auto;
+}
+.gunluk-bas {
+  padding: clamp(20px, 4vw, 36px);
+  border: 1px solid color-mix(in srgb, var(--tur-vurgu) 40%, var(--cizgi));
+  border-radius: var(--r-ic);
+  background: linear-gradient(120deg, color-mix(in srgb, var(--tur-vurgu) 20%, var(--kart)), var(--kart) 72%);
+  margin-bottom: 18px;
+}
+.gunluk-geri, .gunluk-bas time, .gunluk-aciklama {
+  color: var(--soluk);
+  font-size: var(--t-s);
+}
+.gunluk-bas-satir {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 12px;
+}
+.gunluk-bas h1 { margin: 0; }
+.gunluk-ilerleme {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(4px, 1.5vw, 10px);
+  max-width: 490px;
+  padding: 0;
+  margin: 18px 0 0;
+  list-style: none;
+}
+.gunluk-ilerleme li {
+  display: grid;
+  place-items: center;
+  min-height: 36px;
+  border: 1px solid var(--cizgi);
+  border-radius: 9px;
+  background: var(--zemin);
+  color: var(--soluk);
+  font: 650 var(--t-s) var(--fm);
+}
+.gunluk-ilerleme li[data-durum="sira"] {
+  background: var(--tur-koyu);
+  color: var(--tur-acik);
+  border-color: var(--tur-vurgu);
+}
+.gunluk-tur [data-durum="dogru"] { color: var(--yesil); }
+.gunluk-tur [data-durum="yanlis"] { color: var(--kirmizi); }
+.gunluk-tur [data-durum="pas"] { color: var(--soluk); }
+.gunluk-ilerleme li[data-durum="dogru"],
+.gunluk-ilerleme li[data-durum="yanlis"] {
+  border-color: currentColor;
+}
+.gunluk-govde {
+  display: grid;
+  grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.gunluk-tur .kart { border: 1px solid var(--cizgi); min-width: 0; }
+.gunluk-kod { overflow: hidden; }
+.gunluk-kod h2 { margin: 0; padding: 16px 18px; }
+.gunluk-kod pre.kod { max-height: none; border-top: 1px solid var(--cizgi); }
+.gunluk-cevap, .gunluk-sonuc { padding: clamp(16px, 3vw, 25px); }
+.gunluk-cevap label { display: block; font-size: 1.16rem; font-weight: 700; margin-bottom: 12px; }
+.gunluk-cevap textarea {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--cizgi);
+  border-radius: 10px;
+  background: var(--zemin);
+  color: var(--yazi);
+  font: 16px/1.5 var(--fm);
+  resize: vertical;
+}
+.gunluk-bitir {
+  border: 0;
+  background: none;
+  color: var(--soluk);
+  cursor: pointer;
+  padding: 4px 0;
+  min-height: 40px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.gunluk-geri-bildirim p { margin: 12px 0; }
+.gunluk-isaret { font-weight: 700; }
+.gunluk-cikti {
+  padding: 12px;
+  overflow: auto;
+  border: 1px solid var(--cizgi);
+  border-radius: 10px;
+  background: var(--kod-zemin);
+  color: var(--ed-yazi);
+  font: 15px/1.5 var(--fm);
+}
+.gunluk-skor {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.gunluk-skor div {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--cizgi);
+  background: var(--zemin);
+}
+.gunluk-skor dd { margin: 0; font-size: 1.6rem; font-weight: 700; }
+.gunluk-cozumler { margin-bottom: 18px; }
+.gunluk-cozumler details { padding: 12px 0; border-top: 1px solid var(--cizgi); }
+.gunluk-cozumler summary { cursor: pointer; }
+.gunluk-cozumler summary span:last-child { float: right; margin-left: 8px; }
+.gunluk-cozumler pre.kod { margin-top: 12px; border-radius: 10px; }
+@media (max-width: 720px) {
+  .gunluk-govde { grid-template-columns: 1fr; gap: 12px; }
+  .gunluk-kod pre.kod { max-height: 44dvh; }
+}

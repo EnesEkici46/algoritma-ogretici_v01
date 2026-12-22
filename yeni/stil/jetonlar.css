@@ -1,0 +1,64 @@
+/* Tasarım jetonları: Apple Developer dokümantasyon dili (developer.apple.com, HIG), 2026-12-11.
+   HIG'e göre: içerik katmanı düz (beyaz/siyah zemin, #f5f5f7 dolgu), gezinti katmanı cam (Liquid Glass yaklaşımı),
+   tek vurgu rengi, iOS yazı ölçeği, en az 4,5:1 kontrast; 'kontrastı artır' ayarında daha koyu dizi.
+   Kod alanı jetonları (--ed-*, --k-*) VS Code Light+/Dark+ olarak kalır.
+   Tema: sistem (prefers-color-scheme) ya da elle <html data-tema="acik|koyu">. */
+:root{
+ color-scheme:light;
+ /* yüzeyler */
+ --zemin:#ffffff;--kart:#f5f5f7;--kart-ic:#e8e8ed;--secili:#e8e8ed;--seg:#ffffff;
+ --yan:#ffffff;--yan-cizgi:#d2d2d7;--cizgi:#d2d2d7;
+ --golge-yuzen:0 8px 28px rgba(0,0,0,.12);
+ /* cam (yalnız gezinti katmanı: kenar çubuğu, sekme çubuğu, bildirim) */
+ --cam:rgba(255,255,255,.66);--cam-kenar:rgba(255,255,255,.85);--cam-cizgi:rgba(0,0,0,.08);--cam-golge:0 8px 32px rgba(0,0,0,.10),0 1px 3px rgba(0,0,0,.06);--cam-secili:rgba(0,0,0,.06);
+ /* yazı */
+ --yazi:#1d1d1f;--soluk:#6e6e73;--cok-soluk:#86868b;
+ /* vurgu: bağlantı mavisi ve düğme mavisi (Apple: #06c bağlantı, #0071e3 düğme) */
+ --mavi:#0066cc;--dugme:#0071e3;--dugme-ust:#0077ed;
+ /* durum renkleri: yalnız sonuç ve uyarı için. Konu renkleri tek nötr tona iner. */
+ --yesil:#1a7f37;--turuncu:#b25000;--kirmizi:#d70015;--sari:#946800;--mor:#6e6e73;--pembe:#6e6e73;--camgobegi:#6e6e73;
+ --uyari-zemin:#fff8ec;--uyari-kenar:#f1d3a1;--hata-zemin:#fff2f3;--iyi-zemin:#effaf1;
+ /* kod alanı: VS Code Light+ */
+ --kod-zemin:#ffffff;--ed-kenar:#ffffff;--ed-cizgi:#e5e5e5;--ed-no:#237893;--ed-no-aktif:#0b216f;--ed-yazi:#000000;--ed-satir:transparent;--ed-satir-kenar:#eeeeee;--ed-ust:#f3f3f3;--ed-sekme-zemin:#ffffff;--ed-konsol:#ffffff;--ed-isaret:#d4a600;--ed-isaret-zemin:#fff8c5;--ed-vurgu:#005fb8;
+ --k-k:#af00db;--k-t:#0000ff;--k-s:#a31515;--k-n:#098658;--k-p:#0000ff;--k-f:#795e26;--k-y:#008000;
+ /* yazı aileleri: SF Pro (Apple), Windows'ta Segoe UI Variable */
+ --fm:"AtolyeMono",ui-monospace,"SF Mono",Menlo,"Cascadia Code",Consolas,monospace;
+ --f:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+ --fb:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+ /* HIG iOS yazı ölçeği: Caption 12 · Footnote 13 · Subheadline 15 · Body/Headline 17 · Title3 20 · Title2 22 · Title1 28 · Large Title 34; en küçük 11 */
+ --t-xxs:11px;--t-xs:13px;--t-s:15px;--t-m:17px;--t-l3:20px;--t-l:22px;--t-xl:28px;--t-xxl:34px;
+ --r-kart:18px;--r-ic:12px;--r-hap:980px;
+ --dokun:44px;
+}
+@media(prefers-color-scheme:dark){:root:not([data-tema="acik"]){
+ color-scheme:dark;
+ --zemin:#000000;--kart:#1d1d1f;--kart-ic:#333336;--secili:#333336;--seg:#636366;
+ --yan:#000000;--yan-cizgi:#424245;--cizgi:#424245;
+ --golge-yuzen:0 8px 28px rgba(0,0,0,.6);
+ --cam:rgba(44,44,46,.58);--cam-kenar:rgba(255,255,255,.16);--cam-cizgi:rgba(255,255,255,.08);--cam-golge:0 8px 32px rgba(0,0,0,.5);--cam-secili:rgba(255,255,255,.10);
+ --yazi:#f5f5f7;--soluk:#a1a1a6;--cok-soluk:#86868b;
+ --mavi:#2997ff;--dugme:#0071e3;--dugme-ust:#0077ed;
+ --yesil:#30d158;--turuncu:#ff9f0a;--kirmizi:#ff453a;--sari:#ffd60a;--mor:#a1a1a6;--pembe:#a1a1a6;--camgobegi:#a1a1a6;
+ --uyari-zemin:#2a2116;--uyari-kenar:#5a4220;--hata-zemin:#2c1517;--iyi-zemin:#132417;
+ --kod-zemin:#1e1e1e;--ed-kenar:#1e1e1e;--ed-cizgi:#2b2b2b;--ed-no:#6e7681;--ed-no-aktif:#cccccc;--ed-yazi:#d4d4d4;--ed-satir:transparent;--ed-satir-kenar:#282828;--ed-ust:#181818;--ed-sekme-zemin:#1f1f1f;--ed-konsol:#181818;--ed-isaret:#ffcc00;--ed-isaret-zemin:#4b4b18;--ed-vurgu:#0078d4;
+ --k-k:#c586c0;--k-t:#569cd6;--k-s:#ce9178;--k-n:#b5cea8;--k-p:#c586c0;--k-f:#dcdcaa;--k-y:#6a9955;
+}}
+:root[data-tema="koyu"]{
+ color-scheme:dark;
+ --zemin:#000000;--kart:#1d1d1f;--kart-ic:#333336;--secili:#333336;--seg:#636366;
+ --yan:#000000;--yan-cizgi:#424245;--cizgi:#424245;
+ --golge-yuzen:0 8px 28px rgba(0,0,0,.6);
+ --cam:rgba(44,44,46,.58);--cam-kenar:rgba(255,255,255,.16);--cam-cizgi:rgba(255,255,255,.08);--cam-golge:0 8px 32px rgba(0,0,0,.5);--cam-secili:rgba(255,255,255,.10);
+ --yazi:#f5f5f7;--soluk:#a1a1a6;--cok-soluk:#86868b;
+ --mavi:#2997ff;--dugme:#0071e3;--dugme-ust:#0077ed;
+ --yesil:#30d158;--turuncu:#ff9f0a;--kirmizi:#ff453a;--sari:#ffd60a;--mor:#a1a1a6;--pembe:#a1a1a6;--camgobegi:#a1a1a6;
+ --uyari-zemin:#2a2116;--uyari-kenar:#5a4220;--hata-zemin:#2c1517;--iyi-zemin:#132417;
+ --kod-zemin:#1e1e1e;--ed-kenar:#1e1e1e;--ed-cizgi:#2b2b2b;--ed-no:#6e7681;--ed-no-aktif:#cccccc;--ed-yazi:#d4d4d4;--ed-satir:transparent;--ed-satir-kenar:#282828;--ed-ust:#181818;--ed-sekme-zemin:#1f1f1f;--ed-konsol:#181818;--ed-isaret:#ffcc00;--ed-isaret-zemin:#4b4b18;--ed-vurgu:#0078d4;
+ --k-k:#c586c0;--k-t:#569cd6;--k-s:#ce9178;--k-n:#b5cea8;--k-p:#c586c0;--k-f:#dcdcaa;--k-y:#6a9955;
+}
+/* HIG: "Increase Contrast" açıkken renk farkları belirginleşir */
+@media(prefers-contrast:more){
+ :root{--soluk:#3a3a3c;--cok-soluk:#545458;--cizgi:#8e8e93;--yan-cizgi:#8e8e93;--kart:#ececf0;--mavi:#0040dd;--dugme:#0040dd;--dugme-ust:#0034b8;--cam:rgba(255,255,255,.95);--cam-kenar:#8e8e93}
+ :root[data-tema="koyu"]{--soluk:#d1d1d6;--cok-soluk:#aeaeb2;--cizgi:#8e8e93;--yan-cizgi:#8e8e93;--kart:#2c2c2e;--mavi:#6bb8ff;--cam:rgba(28,28,30,.96);--cam-kenar:#8e8e93}
+}
+@media(prefers-contrast:more) and (prefers-color-scheme:dark){:root:not([data-tema="acik"]){--soluk:#d1d1d6;--cok-soluk:#aeaeb2;--cizgi:#8e8e93;--yan-cizgi:#8e8e93;--kart:#2c2c2e;--mavi:#6bb8ff;--cam:rgba(28,28,30,.96);--cam-kenar:#8e8e93}}

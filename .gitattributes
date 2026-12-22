@@ -1,0 +1,2 @@
+# Yayın öncesi SHA-256 kontrolü, Windows'ta da aynı baytları okumalı.
+/cc/*.js text eol=lf

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="tr" data-tema="acik">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f2f2f7">
+<meta name="description" content="C dilinde artış işleçleri, tamsayı bölmesi, switch, döngüler ve diziler üzerine beş çıktı tahmin sorusu. Kodları oku, çıktıyı tahmin et ve çözümleri incele.">
+<title>C Çıktı Tahmin Soruları ve Çözümleri · Algoritma Atölyesi</title>
+<link rel="canonical" href="https://ekici.tech/algoritma/ornekler/c-cikti-tahmin-sorulari">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["WebPage", "LearningResource"],
+  "url": "https://ekici.tech/algoritma/ornekler/c-cikti-tahmin-sorulari",
+  "name": "C çıktı tahmin soruları",
+  "description": "Algoritma Atölyesi’nde artış işleçleri, tamsayı bölmesi, switch, döngüler ve diziler üzerine beş çözümlü C çıktı tahmin sorusu.",
+  "inLanguage": "tr",
+  "isAccessibleForFree": true,
+  "learningResourceType": "Alıştırma",
+  "isPartOf": {
+    "@type": "WebPage",
+    "name": "Algoritma Atölyesi",
+    "url": "https://ekici.tech/algoritma/"
+  }
+}
+</script>
+<link rel="icon" href="../atolye-simge.png" type="image/png">
+<script src="../cekirdek/tema-ilk.js"></script>
+<link rel="stylesheet" href="../stil/jetonlar.css">
+<link rel="stylesheet" href="../stil/atolye-zemini.css">
+<link rel="stylesheet" href="../stil/acik-ornek.css">
+</head>
+<body>
+<main class="ornek-sayfa">
+ <a class="ornek-marka" href="../"><img src="../atolye-simge.png" width="32" height="32" alt="">Algoritma Atölyesi</a>
+ <article class="ornek-makale">
+  <h1>C çıktı tahmin soruları</h1>
+  <p>Her programın ekrana ne yazacağını tahmin et. Ardından çıktıyı açıp değişkenlerin nasıl değiştiğini çözümden takip et. Üye olmadan girilebilir.</p>
+  <nav class="ornek-konular" aria-label="Soru konuları">
+   <a href="#artis">Artış işleçleri</a>
+   <a href="#bolme">Tamsayı bölmesi</a>
+   <a href="#switch">switch</a>
+   <a href="#donguler">Döngüler</a>
+   <a href="#diziler">Diziler</a>
+  </nav>
+
+  <section aria-labelledby="artis">
+   <h2 id="artis">Ön ek ve son ek artışı</h2>
+   <p><code>c</code> ile yapılan iki atamadan sonra ekrana hangi üç değer yazılır?</p>
+   <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int c = 9;
+    int a = c++;
+    int b = ++c;
+    printf("%d %d %d\n", a, b, c);
+    return 0;
+}</code></pre>
+   <details class="ornek-cozum">
+    <summary>Çıktıyı ve çözümü göster</summary>
+    <pre><samp>9 11 11</samp></pre>
+    <p><code>c++</code>, <code>a</code>’ya <code>9</code> verir ve <code>c</code>’yi <code>10</code> yapar. <code>++c</code> önce <code>c</code>’yi <code>11</code> yapar, sonra bu değeri <code>b</code>’ye verir.</p>
+   </details>
+  </section>
+
+  <section aria-labelledby="bolme">
+   <h2 id="bolme">Tamsayı bölmesinin float değişkene atanması</h2>
+   <p>Bölme işleminin sonucu <code>float</code> değişkene atanıyor. Program ekrana ne yazar?</p>
+   <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int x = 4;
+    float sonuc = (x + 2) / 5;
+    printf("%f\n", sonuc);
+    return 0;
+}</code></pre>
+   <details class="ornek-cozum">
+    <summary>Çıktıyı ve çözümü göster</summary>
+    <pre><samp>1.000000</samp></pre>
+    <p><code>6 / 5</code> iki tamsayıyla yapıldığı için bölüm <code>1</code> olur. Sonra bu değer <code>float</code> türüne dönüştürülür. <code>%f</code>, varsayılan olarak ondalık ayıracından sonra altı basamak yazar.</p>
+   </details>
+  </section>
+
+  <section aria-labelledby="switch">
+   <h2 id="switch">switch ile kare seçimi</h2>
+   <p><code>secim</code> değeri <code>2</code> olduğunda hangi çıktı oluşur?</p>
+   <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int x = 2, y = 4, z = 6;
+    int secim = 2;
+
+    switch (secim) {
+    case 1: printf("%d\n", x * x); break;
+    case 2: printf("%d\n", y * y); break;
+    case 3: printf("%d\n", z * z); break;
+    default: printf("Hatali deger\n");
+    }
+    return 0;
+}</code></pre>
+   <details class="ornek-cozum">
+    <summary>Çıktıyı ve çözümü göster</summary>
+    <pre><samp>16</samp></pre>
+    <p><code>case 2</code>, <code>y * y</code> yani <code>4 * 4</code> işleminin sonucunu yazdırır. <code>break</code> ile <code>switch</code> bloğundan çıkılır.</p>
+   </details>
+  </section>
+
+  <section aria-labelledby="donguler">
+   <h2 id="donguler">while ve do-while kaç kez çalışır?</h2>
+   <p>Her döngü kendi sayacını başlangıçta <code>5</code> olarak alıyor. Program kaç tur yapıldığını hangi değerlerle gösterir?</p>
+   <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int i = 5, j = 5;
+    int ilk = 0, ikinci = 0;
+
+    while (i &lt; 5) {
+        ilk++;
+        i++;
+    }
+    do {
+        ikinci++;
+        j++;
+    } while (j &lt; 5);
+
+    printf("%d %d\n", ilk, ikinci);
+    return 0;
+}</code></pre>
+   <details class="ornek-cozum">
+    <summary>Çıktıyı ve çözümü göster</summary>
+    <pre><samp>0 1</samp></pre>
+    <p><code>while</code>, <code>5 &lt; 5</code> koşulunu gövdeye girmeden denetler. <code>do-while</code> gövdeyi bir kez çalıştırıp <code>j</code>’yi <code>6</code> yapar. Ardından koşul sağlanmadığı için durur.</p>
+   </details>
+  </section>
+
+  <section aria-labelledby="diziler">
+   <h2 id="diziler">Dizinin elemanlarını toplama</h2>
+   <p>İndeks sıfırdan başlıyor. Döngünün bitiminde <code>toplam</code> kaç olur?</p>
+   <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int a[] = {2, 5, 1, 6};
+    int toplam = 0;
+
+    for (int i = 0; i &lt; 4; i++) {
+        toplam += a[i];
+    }
+    printf("%d\n", toplam);
+    return 0;
+}</code></pre>
+   <details class="ornek-cozum">
+    <summary>Çıktıyı ve çözümü göster</summary>
+    <pre><samp>14</samp></pre>
+    <p>Döngü <code>0</code>, <code>1</code>, <code>2</code> ve <code>3</code> indekslerindeki değerleri toplar. <code>toplam</code> sırayla <code>2</code>, <code>7</code>, <code>8</code> ve <code>14</code> olur. <code>i</code> değeri <code>4</code> olduğunda döngü biter.</p>
+   </details>
+  </section>
+
+  <nav class="ornek-alt" aria-label="Alıştırmaya devam et">
+   <a class="ornek-cta" href="../#/tahmin">Atölyede çıktıyı tahmin et</a>
+   <a href="c-for-dongusu">C’de for döngüsü</a>
+   <a href="c-printf-cikti-tahmini">C’de printf çıktı tahmini</a>
+  </nav>
+ </article>
+</main>
+</body>
+</html>

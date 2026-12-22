@@ -1,0 +1,22 @@
+:root {
+  --atolye-zemin: #f2f2f7;
+  --atolye-isik: #0071e3;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="acik"]) {
+    --atolye-zemin: #000;
+    --atolye-isik: #0a84ff;
+  }
+}
+
+:root[data-tema="koyu"] {
+  --atolye-zemin: #000;
+  --atolye-isik: #0a84ff;
+}
+
+body {
+  background: radial-gradient(120% 55% at 0 0, color-mix(in srgb, var(--atolye-isik) 16%, transparent), transparent 70%) fixed,
+    radial-gradient(90% 40% at 100% 0, rgba(64, 180, 160, .09), transparent 70%) fixed,
+    var(--atolye-zemin);
+}

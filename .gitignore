@@ -1,0 +1,8 @@
+_yedek/
+dist/
+.wrangler/
+node_modules/
+yonetici-anahtar.txt
+.dev.vars
+cc/*.wasm
+cc/*.tar

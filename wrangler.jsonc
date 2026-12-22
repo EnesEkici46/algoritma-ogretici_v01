@@ -1,0 +1,32 @@
+{
+  // Algoritma Atölyesi: statik site (dist/) + giriş/izin listesi + /yonetim paneli (sunucu/index.js) + D1. Bütün istekler önce Worker'dan geçer (kısıtlama için).
+  // Yayın: node yayin.mjs && wrangler deploy  
+  // Yönetici anahtarı: wrangler secret put YONETICI_ANAHTAR  (dosyaya, commit'e yazılmaz)
+  // Çerez imza sırrı: wrangler secret put CEREZ_SIRRI (en az 32 karakter; 2026-11-20 rastgele üretildi, hiçbir yere yazılmadı). Değiştirmek bütün oturumları düşürür.
+  "name": "algoritma-atolyesi",
+  "main": "./sunucu/index.js",
+  "compatibility_date": "2026-10-01",
+  // Yayın adresi: yalnız ekici.tech/algoritma/ (Cloudflare bölgesi ekici.tech). Eski workers.dev adresi 2026-11-20'de kapatıldı.
+  "workers_dev": false,
+  // günlük temizlik: her gün 03:17 UTC (06:17 TR); saklama süreleri site kapalıyken de uygulanır
+  "triggers": { "crons": ["17 3 * * *"] },
+  "preview_urls": false,
+  "routes": [{ "pattern": "ekici.tech/algoritma*", "zone_name": "ekici.tech" }],
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "algoritma-db", "database_id": "4fc24d78-c91c-4abd-8056-4cc7c6e6327a" }
+  ],
+  // IP başına 10 saniyede 20 istek (yalnız Worker istekleri). namespace_id hesap içinde benzersiz olmalı.
+  // HIZ_GENEL: bütün istekler, IP başına dakikada 600 (yurt gibi ortak IP'de bir sınıf aynı anda girebilsin diye gevşek).
+  // HIZ_YENI: çerezsiz numarasız giriş (yeni kimlik), IP başına dakikada 40.
+  "ratelimits": [
+    { "name": "HIZ_SINIRI", "namespace_id": "4102", "simple": { "limit": 20, "period": 10 } },
+    { "name": "HIZ_GENEL", "namespace_id": "4103", "simple": { "limit": 600, "period": 60 } },
+    { "name": "HIZ_YENI", "namespace_id": "4104", "simple": { "limit": 40, "period": 60 } }
+  ]
+}

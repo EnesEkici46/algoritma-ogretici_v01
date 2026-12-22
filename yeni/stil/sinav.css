@@ -1,0 +1,70 @@
+/* Konu sınavı ve genel deneme ekranı */
+.sinav-bas{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.sinav-bas h1{font-size:var(--t-xl);margin:0}
+.sinav-bas p{margin:0;color:var(--soluk);font-size:var(--t-s)}
+.sinav-cubuk{height:4px;border-radius:4px;background:var(--kart-ic);overflow:hidden;margin-bottom:22px}
+.sinav-cubuk i{display:block;height:100%;width:0;background:var(--dugme);transition:width .25s ease-out}
+.sinav-mc{max-width:720px}
+.sinav-soru{font-size:var(--t-l3);line-height:1.45;margin-bottom:18px}
+.sinav-siklar{display:grid;gap:10px}
+.sinav-sik{display:flex;align-items:center;gap:14px;min-height:52px;width:100%;padding:10px 14px;text-align:left;font:inherit;color:var(--yazi);background:var(--zemin);border:1px solid var(--cizgi);border-radius:var(--r-ic);cursor:pointer}
+.sinav-sik:hover:not(:disabled){border-color:var(--dugme)}
+.sinav-sik:disabled{cursor:default}
+.sinav-sik b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--kart-ic);font-size:var(--t-xs)}
+.sinav-sik span{min-width:0;overflow-wrap:anywhere}
+.sinav-sik.dogru{background:var(--iyi-zemin);border-color:var(--yesil)}
+.sinav-sik.yanlis{background:var(--hata-zemin);border-color:var(--kirmizi)}
+.sinav-neden{line-height:1.55;margin:0}
+.sinav-etiket{color:var(--soluk);font-size:var(--t-s);margin:4px 0 12px}
+.sinav-sag{display:flex;flex-direction:column;gap:14px;min-width:0}
+.sinav-sonuc{max-width:720px}
+.sinav-puan{font-size:56px;font-weight:700;line-height:1.1;margin:0 0 4px}
+.sinav-dokum{list-style:none;margin:18px 0 0;padding:0}
+.sinav-dokum li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--cizgi);font-size:var(--t-s)}
+.sinav-dokum li span{flex:none;font-weight:700}
+.sinav-dokum li.iyi span{color:var(--yesil)}
+.sinav-dokum li.kotu span{color:var(--kirmizi)}
+a.konu-sinav-durum{color:var(--mavi);min-height:44px;display:flex;align-items:center}
+@media(prefers-reduced-motion:reduce){.sinav-cubuk i{transition:none}}
+
+/* kutu sorusunun 2B çizimi (kargo bandı) */
+.kutu-sahne svg{display:block;width:100%;height:auto}
+.kutu-sahne text{font:600 12px var(--f);fill:var(--soluk)}
+.kutu-bant{fill:var(--kart-ic);stroke:var(--cizgi)}
+.kutu-paket rect{fill:color-mix(in srgb,var(--dugme) 22%,var(--zemin));stroke:var(--dugme);stroke-width:2}
+.kutu-paket text{font-size:18px;fill:var(--yazi);text-anchor:middle}
+.kutu-paket.gecti rect{stroke-dasharray:6 4}
+.kutu-sensor .isin{stroke-width:2;stroke-dasharray:5 5}
+.kutu-sensor text{text-anchor:end}
+.kutu-sensor.bos .isin{stroke:var(--yesil)}
+.kutu-sensor.bos circle{fill:var(--yesil)}
+.kutu-sensor.engel .isin{stroke:var(--kirmizi)}
+.kutu-sensor.engel circle{fill:var(--kirmizi)}
+.kutu-sayac{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.kutu-sayac span{padding:6px 12px;border-radius:var(--r-ic);background:var(--zemin);border:1px solid var(--cizgi);font-size:var(--t-s);color:var(--soluk)}
+.kutu-sayac b{color:var(--yazi);margin-inline-start:6px;font-variant-numeric:tabular-nums}
+.kutu-durum{margin:10px 0;color:var(--soluk);font-size:var(--t-s);min-height:2.6em}
+.kutu-kontrol{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kutu-kontrol button{min-width:var(--dokun);min-height:var(--dokun);padding:0 12px;border:1px solid var(--cizgi);border-radius:var(--r-ic);background:var(--zemin);color:var(--yazi);font:inherit;font-size:var(--t-s);cursor:pointer}
+.kutu-kontrol button:disabled{opacity:.5;cursor:default}
+.kutu-kontrol input{flex:1 1 90px;min-width:var(--dokun);height:var(--dokun);margin:0;accent-color:var(--dugme)}
+
+/* Çıkmış sorular */
+.cikmis-bolum{margin-top:40px}
+.cikmis-bolum h2{margin:0}
+.cikmis-alt{margin:6px 0 16px;color:var(--soluk);font-size:var(--t-s)}
+.cikmis-no{flex:none;width:28px;text-align:center;color:var(--mavi);font-weight:700}
+.satir.cikmis-degisik{padding-left:28px}
+.cikmis-sol{display:flex;flex-direction:column;gap:12px;min-width:0}
+.cikmis-soru.sekil{font-family:var(--fm);letter-spacing:normal;font-size:var(--t-s)}
+.cikmis-soru{white-space:pre-wrap;margin:0;font-size:var(--t-m);line-height:1.55;overflow-wrap:anywhere}
+.cikmis-girdi{margin:12px 0 0;color:var(--soluk);font-size:var(--t-s);line-height:1.5}
+.cikmis-ac summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
+.cikmis-ac p{margin:8px 0 0;line-height:1.5}
+.cikmis-ac pre.kod{margin-top:10px;border-radius:var(--r-ic)}
+
+/* Tahmin et */
+.tahmin-konu{margin:32px 0 10px;font-size:var(--t-l3)}
+.tahmin-ekran .sag,.sr-iz .sag,.iz-panel{display:flex;flex-direction:column;gap:14px;min-width:0}
+.iz-panel[hidden],.izle-kontrol[hidden],.sr-iz[hidden]{display:none}
+.tahmin-fark{margin:8px 0 0;font-size:var(--t-s);line-height:1.5;color:var(--soluk)}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr" data-tema="acik">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f2f2f7">
+<meta name="description" content="C’de printf ve %d kullanarak tamsayı bölmesinin sonucunu ve kalanı yazdıran bir programın çıktısını tahmin et.">
+<title>C’de printf Çıktı Tahmini · Algoritma Atölyesi</title>
+<link rel="canonical" href="https://ekici.tech/algoritma/ornekler/c-printf-cikti-tahmini">
+<link rel="icon" href="../atolye-simge.png" type="image/png">
+<script src="../cekirdek/tema-ilk.js"></script>
+<link rel="stylesheet" href="../stil/jetonlar.css">
+<link rel="stylesheet" href="../stil/atolye-zemini.css">
+<link rel="stylesheet" href="../stil/acik-ornek.css">
+</head>
+<body>
+<main class="ornek-sayfa">
+ <a class="ornek-marka" href="../"><img src="../atolye-simge.png" width="32" height="32" alt="">Algoritma Atölyesi</a>
+ <article class="ornek-makale">
+  <h1>C’de printf çıktı tahmini</h1>
+  <p><code>printf</code> içindeki her <code>%d</code>, sonraki bir tamsayı değerini ondalık biçimde yazar. Biçim metnindeki boşluklar ve kelimeler olduğu gibi görünür.</p>
+  <h2>Soru</h2>
+  <p><code>7</code> sayısını <code>2</code>’ye bölen bu program ekrana ne yazar?</p>
+  <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int sayi = 7;
+    printf("Bolum: %d, kalan: %d\n", sayi / 2, sayi % 2);
+    return 0;
+}</code></pre>
+  <h2>Çıktı</h2>
+  <pre><samp>Bolum: 3, kalan: 1</samp></pre>
+  <h2>Çözüm</h2>
+  <p><code>sayi</code> ve <code>2</code> tamsayı olduğu için <code>7 / 2</code> işleminin sonucu <code>3</code> olur. <code>%</code> işleci kalanı verir. İlk <code>%d</code> bölümle, ikincisi kalanla yer değiştirir. Sondaki <code>\n</code> yeni satıra geçer.</p>
+  <nav class="ornek-alt" aria-label="Alıştırmaya devam et">
+   <a class="ornek-cta" href="../#/tahmin">Atölyede çıktıyı tahmin et</a>
+   <a href="c-cikti-tahmin-sorulari">C çıktı tahmin soruları</a>
+   <a href="c-for-dongusu">C’de for döngüsü</a>
+  </nav>
+ </article>
+</main>
+</body>
+</html>

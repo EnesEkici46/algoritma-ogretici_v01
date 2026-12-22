@@ -1,0 +1,9 @@
+{
+  "cc-worker.js": "89014d1a88fdcfb4795f76d6edbdfb3442e8038af6d2effea0266f5a1bddf777",
+  "clang.js": "27aeadfcdb71f37fdeb6f1ca339de913ef9e2fdd1fd53c238a5decf635d9b129",
+  "clang1.wasm": "3443f101bc8bf2e26e249eff91736dbaca487343572a13d8a71fd42ceca68a48",
+  "clang2.wasm": "aaf243da42f1383f3833f160b03ad1f4500a91cfe2531e7d1ccc4cb0578e78b1",
+  "lld.js": "b5054c24942687c744adbadcd549073ce3ecaf69b9fed5fa85a20c046751c1bf",
+  "lld.wasm": "810bb3be4eec8ad6bae60ceb7355c07bf7de8a54b5c8acb4d7a80613bd43c4bf",
+  "sysroot-c.tar": "171097c774f1cdd354fb7094aabfbdc9cb076208be7d0706f9b66ff21ad1cce1"
+}

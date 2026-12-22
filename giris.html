@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="tr" data-giris="numarasiz" data-tema="acik">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Algoritma Atölyesi’ne üye olmadan girilebilir. Tarayıcıda C kodu çalıştır, adım adım izle ve çözümlü çıktı tahmin sorularını dene." data-numarasiz>
+<link rel="canonical" href="https://ekici.tech/algoritma/">
+<meta name="google-site-verification" content="WbJddfFqqEpDQ_o1_pGg4hP1QodDI-YGIFD5J3VwvPU">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Algoritma Atölyesi">
+<meta property="og:title" content="Algoritma Atölyesi · C Programlama Alıştırmaları">
+<meta property="og:description" content="Algoritma Atölyesi’ne üye olmadan girilebilir. Tarayıcıda C kodu çalıştır ve çözümlü çıktı tahmin sorularını dene." data-numarasiz>
+<meta property="og:url" content="https://ekici.tech/algoritma/">
+<meta property="og:image" content="https://ekici.tech/algoritma/atolye-c-programlama.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Algoritma Atölyesi’nin mavi terminal simgesi ve C programlama alıştırmaları başlığı">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<script type="application/ld+json" data-numarasiz>
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": "https://ekici.tech/algoritma/",
+  "name": "Algoritma Atölyesi · C Programlama Alıştırmaları",
+  "description": "Algoritma Atölyesi’ne üye olmadan girilebilir. Tarayıcıda C kodu çalıştır, adım adım izle ve çözümlü çıktı tahmin sorularını dene.",
+  "inLanguage": "tr",
+  "primaryImageOfPage": "https://ekici.tech/algoritma/atolye-c-programlama.jpg",
+  "hasPart": {
+    "@type": "LearningResource",
+    "name": "C çıktı tahmin soruları",
+    "url": "https://ekici.tech/algoritma/ornekler/c-cikti-tahmin-sorulari"
+  }
+}
+</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f2f2f7">
+<script src="cekirdek/tema-ilk.js"></script>
+<meta name="apple-mobile-web-app-title" content="Algoritma">
+<link rel="icon" type="image/png" href="atolye-simge.png">
+<link rel="apple-touch-icon" href="atolye-simge.png">
+<title>Algoritma Atölyesi · C Programlama Alıştırmaları</title>
+<link rel="stylesheet" href="stil/atolye-zemini.css">
+<style>
+/* SwiftUI görünümü (2026-12-14): gruplanmış liste, büyük başlık, alttan açılan seçim sayfası, kapsül düğme.
+   Renkler ana siteyle aynı (yeni/stil/jetonlar.css + puantaj.css); hareket süreleri yeni/cekirdek/hareket.js. */
+:root{color-scheme:light;--zemin:var(--atolye-zemin);--kart:#fff;--dolgu:#ececf1;--yazi:#1d1d1f;--soluk:#6e6e73;--cok-soluk:#aeaeb2;--cizgi:rgba(0,0,0,.09);--v:#007aff;--baglanti:#0066cc;--hata:#d70015;--iyi:#1a7f37;
+ --yuksel:cubic-bezier(.2,.9,.25,1)}
+@media(prefers-color-scheme:dark){:root:not([data-tema="acik"]){color-scheme:dark;--kart:#1c1c1f;--dolgu:#29292d;--yazi:#fff;--soluk:#a1a1a6;--cok-soluk:#6f6f76;--cizgi:rgba(255,255,255,.09);--v:#3f8ef7;--baglanti:#73b6ff;--hata:#e0594d;--iyi:#63c46f}}
+:root[data-tema="koyu"]{color-scheme:dark;--kart:#1c1c1f;--dolgu:#29292d;--yazi:#fff;--soluk:#a1a1a6;--cok-soluk:#6f6f76;--cizgi:rgba(255,255,255,.09);--v:#3f8ef7;--baglanti:#73b6ff;--hata:#e0594d;--iyi:#63c46f}
+@supports(transition-timing-function:linear(0,1)){:root{--yuksel:linear(0,.11 4%,.33 11%,.53 18%,.68 26%,.8 33%,.9 44%,.954 56%,.98 67%,.997 89%,1)}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--zemin)}
+body{margin:0;min-height:100vh;min-height:100dvh;color:var(--yazi);font:17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{width:100%;max-width:520px;margin:0 auto;padding:28px 16px calc(24px + env(safe-area-inset-bottom));transition:opacity .3s}
+main.cikiyor{opacity:0}
+.ust{display:flex;align-items:center;gap:12px;margin:0 4px 18px;font-weight:600}
+.ust img{width:52px;height:52px;flex:none}
+h1{margin:0 4px 4px;font-size:34px;font-weight:800;letter-spacing:-.015em;line-height:1.15}
+.alt-baslik{margin:0 4px 22px;color:var(--soluk)}
+.bas{display:flex;justify-content:space-between;margin:0 16px 8px;color:var(--soluk);font-size:13px}
+.bas span:last-child{font-variant-numeric:tabular-nums}
+.grup{background:var(--kart);border-radius:24px;box-shadow:inset 0 0 0 1px var(--cizgi);margin-bottom:20px}
+.dipnot{margin:-12px 16px 20px;color:var(--soluk);font-size:13px;line-height:1.38}
+
+/* numara: dokuz hane tek kartta */
+.numara{position:relative;display:flex;gap:5px;padding:12px}
+.hane{position:relative;flex:1 1 0;min-width:0;height:52px;display:grid;place-items:center;overflow:hidden;border-radius:12px;background:var(--dolgu);font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .18s}
+.hane:nth-child(3),.hane:nth-child(6){margin-right:4px}
+.numara.odak .hane.sira{box-shadow:inset 0 0 0 2px var(--v)}
+.numara.odak .hane.sira::after{content:"";width:2px;height:24px;border-radius:1px;background:var(--v);animation:imlec 1.1s steps(1) infinite}
+.numara.tamam .hane{box-shadow:inset 0 0 0 2px var(--iyi)}
+.numara.hatali .hane{box-shadow:inset 0 0 0 2px var(--hata)}
+.numara.hatali{animation:sars .4s}
+.hane b{font-weight:700}
+.hane b.yeni{animation:in .3s var(--yuksel)}
+.numara input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;font-size:16px;cursor:text}
+@keyframes imlec{50%{opacity:0}}
+@keyframes in{from{transform:translateY(-70%);filter:blur(6px);opacity:0}}
+@keyframes sars{20%{transform:translateX(-9px)}45%{transform:translateX(7px)}70%{transform:translateX(-4px)}}
+
+/* gruplanmış satırlar */
+.satir{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:0 18px;border:0;background:none;color:inherit;font:inherit;text-align:left}
+.satir+.satir::before{content:"";position:absolute;top:0;left:18px;right:18px;height:1px;background:var(--cizgi)}
+.satir>span:first-child{flex:none}
+.satir input{flex:1;min-width:0;width:100%;height:54px;border:0;background:none;color:inherit;font:inherit;text-align:right;outline:0}
+.satir input::placeholder{color:var(--cok-soluk)}
+.satir:focus-within{background:color-mix(in srgb,var(--v) 9%,transparent)}
+.grup .satir:first-child{border-radius:24px 24px 0 0}
+.grup .satir:last-child{border-radius:0 0 24px 24px}
+button.satir{cursor:pointer}
+button.satir:active{background:var(--dolgu)}
+.deger{flex:1;min-width:0;text-align:right;color:var(--soluk);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deger.secili{color:var(--yazi)}
+.ok{flex:none;width:8px;height:14px;fill:none;stroke:var(--cok-soluk);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+#hata{margin:0 16px 10px;color:var(--hata);font-size:15px;font-weight:600;text-align:center}
+#hata:empty{display:none}
+[data-giris="numarasiz"] [data-numarali],[data-giris="numarali"] [data-numarasiz]{display:none}
+[data-giris="numarasiz"] body{display:grid;align-content:center;padding:20px 16px calc(24px + env(safe-area-inset-bottom))}
+[data-giris="numarasiz"] main{max-width:520px;padding:clamp(24px,6vw,40px);border:1px solid var(--cizgi);border-radius:28px;background:var(--kart);box-shadow:0 20px 56px rgba(0,0,0,.12);text-align:center}
+[data-giris="numarasiz"] .ust{justify-content:center;margin:0 0 24px}
+[data-giris="numarasiz"] h1{margin:0 auto 10px;font-size:clamp(30px,6vw,42px);letter-spacing:-.03em;text-wrap:balance}
+[data-giris="numarasiz"] .alt-baslik{margin:0 auto 24px;text-wrap:balance}
+.giris-tema{display:flex;justify-content:center;flex-wrap:wrap;gap:2px;width:max-content;max-width:100%;margin:0 auto 16px;padding:3px;border:1px solid var(--cizgi);border-radius:14px;background:var(--dolgu)}
+.giris-tema button{min-height:36px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--yazi);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.giris-tema button[aria-pressed="true"]{background:var(--kart);box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.hap{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;border:0;border-radius:999px;background:var(--v);color:#fff;font-family:inherit;font-size:17px;font-weight:600;line-height:1;cursor:pointer;transition:transform .28s cubic-bezier(.34,1.6,.5,1),filter .28s,opacity .2s}
+#anonim{position:relative;overflow:hidden;background:#0863d6}
+#anonim:disabled{cursor:default}
+.giris-kodu{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;white-space:pre;opacity:0;font:600 clamp(17px,4vw,21px)/1 ui-monospace,Consolas,monospace}
+.giris-tur{color:#8fd5ff}
+.giris-parantez{--giris-yon:-14px;color:#ffd584}
+.giris-parantez:last-child{--giris-yon:14px}
+.giris-imlec{width:2px;height:1em;margin-inline:5px;background:#8fd5ff;opacity:0}
+#anonim.kod-giriyor{background:#121e35;color:#e4efff;box-shadow:inset 0 0 0 1px #69b9ff,0 0 24px rgba(63,142,247,.32)}
+#anonim.kod-giriyor::after{content:"";position:absolute;inset:auto 9% 2px;height:2px;border-radius:2px;background:linear-gradient(90deg,#508dfc,#9aebff);transform-origin:left;animation:giris-satir 500ms ease-out both}
+.kod-giriyor .giris-etiket{opacity:0}
+.kod-giriyor .giris-kodu{animation:giris-kodu 180ms ease-out both}
+.kod-giriyor .giris-parantez{animation:giris-parantez 210ms 80ms ease-out both}
+.kod-giriyor .giris-imlec{animation:giris-imlec 210ms 250ms step-end both}
+main.kod-cikis{opacity:0;transform:translateY(-22px) scale(.985);transition:opacity 220ms ease-out,transform 220ms ease-out}
+@keyframes giris-satir{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes giris-kodu{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes giris-parantez{from{opacity:0;transform:translateX(var(--giris-yon))}to{opacity:1;transform:translateX(0)}}
+@keyframes giris-imlec{0%,100%{opacity:0}35%,75%{opacity:1}}
+.hap:active:not(:disabled){transform:scale(1.04);filter:brightness(1.2);transition-duration:.09s}
+.hap.bekliyor{opacity:.55}
+.hap.yolda::after{content:"";width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:don .7s linear infinite}
+@keyframes don{to{transform:rotate(360deg)}}
+.kvkk{margin:14px 0 0;text-align:center;font-size:13px}
+.acik-giris{margin:0 0 18px}
+.acik-giris h2{margin:0 0 4px;font-size:16px}
+.acik-giris p{margin:0}
+.ornek-baglantilari{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 16px;margin:16px 0 0;font-size:14px}
+.ornek-baglantilari a{padding:6px 0}
+a{color:var(--soluk)}
+:focus-visible{outline:3px solid var(--v);outline-offset:2px}
+.satir input:focus-visible,.numara input:focus-visible{outline:0}
+
+/* bölüm seçimi: alttan yükselen sayfa */
+dialog{width:100%;max-width:520px;max-height:82vh;max-height:82dvh;margin:auto auto 0;padding:0;border:0;border-radius:28px 28px 0 0;background:var(--zemin);color:inherit;box-shadow:0 -12px 40px rgba(0,0,0,.35);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column;animation:yuksel .45s var(--yuksel)}
+dialog.iniyor{transform:translateY(100%);transition:transform .25s ease-in}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+@keyframes yuksel{from{transform:translateY(100%)}}
+@media(min-width:700px){dialog{margin:auto;border-radius:28px;max-width:440px}}
+.sayfa-bas{display:flex;align-items:center;justify-content:space-between;padding:14px 14px 10px 22px}
+.sayfa-bas h2{margin:0;font-size:20px}
+.kapat{min-height:44px;padding:0 12px;border:0;background:none;color:var(--baglanti);font-family:inherit;font-size:17px;font-weight:600;cursor:pointer}
+.sayfa-liste{overflow:auto;padding:0 16px calc(16px + env(safe-area-inset-bottom))}
+.sayfa-liste .grup{margin:0}
+.sayfa-liste .satir{min-height:52px;cursor:pointer}
+.sayfa-liste .satir span:first-child{flex:1}
+.sayfa-liste .satir::after{content:"";width:6px;height:12px;margin-right:4px;border:solid transparent;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.sayfa-liste .satir[aria-checked="true"]::after{border-color:var(--v)}
+@media(max-width:360px){.numara{gap:3px;padding:10px}.hane{height:46px;font-size:20px;border-radius:10px}.hane:nth-child(3),.hane:nth-child(6){margin-right:2px}}
+@media(min-width:700px){main{padding-top:48px}}
+@media(prefers-contrast:more){:root{--cizgi:#8e8e93}}
+/* hareketli terminal simgesi: menüdekiyle aynı (yeni/stil/puantaj.css) */
+.simge{flex:none}
+.simge-ok,.simge-imlec{stroke-dasharray:1 1}
+.simge-ok{animation:simge-ciz .8s cubic-bezier(.22,1,.36,1) both,simge-suzul 2.8s cubic-bezier(.45,0,.55,1) 1.2s infinite}
+.simge-imlec{animation:simge-ciz .6s cubic-bezier(.22,1,.36,1) .5s both,simge-nefes 2.8s cubic-bezier(.45,0,.55,1) 1.2s infinite}
+@keyframes simge-ciz{from{stroke-dashoffset:1;opacity:0}20%{opacity:1}to{stroke-dashoffset:0}}
+@keyframes simge-suzul{50%{transform:translateX(44px)}}
+@keyframes simge-nefes{50%{opacity:.2}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="kapi">
+<div class="ust"><svg class="simge" viewBox="0 0 1024 1024" width="52" height="52" aria-hidden="true"><defs><linearGradient id="simge-zemin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a8cff"/><stop offset="1" stop-color="#0062d6"/></linearGradient></defs><rect width="1024" height="1024" rx="230" fill="url(#simge-zemin)"/><path class="simge-ok" pathLength="1" d="M275 312L475 512L275 712" fill="none" stroke="#fff" stroke-width="112" stroke-linecap="round" stroke-linejoin="round"/><path class="simge-imlec" pathLength="1" d="M581 712H749" stroke="#ff9f0a" stroke-width="112" stroke-linecap="round"/></svg><span data-numarali>Algoritma Atölyesi</span></div>
+<div class="giris-tema" role="group" aria-label="Tema">
+ <button type="button" data-tema-sec="sistem" aria-pressed="false">Sistem</button>
+ <button type="button" data-tema-sec="acik" aria-pressed="true">Açık</button>
+ <button type="button" data-tema-sec="koyu" aria-pressed="false">Koyu</button>
+</div>
+<h1 data-numarasiz>Algoritma Atölyesi</h1>
+<h1 data-numarali>Hoş geldin</h1>
+<p class="alt-baslik" data-numarasiz>Tarayıcıda C programlama alıştırmaları yap. Kodunu çalıştır, adım adım izle ve Günün C Turu’nda çıktıyı tahmin et.</p>
+<p class="alt-baslik" data-numarali>Başlamadan önce okul numaranı ve bölümünü yaz.</p>
+<div id="hata" role="alert"></div>
+<form id="form" data-numarali novalidate>
+ <div class="bas"><label for="no">Okul numaran</label><span id="say" aria-hidden="true">0 / 9</span></div>
+ <div class="grup"><div class="numara" id="numara"><input id="no" inputmode="numeric" autocomplete="off" maxlength="9" aria-label="Okul numaran, 9 hane"></div></div>
+
+ <div class="grup">
+  <button type="button" class="satir" id="bolumAc" aria-haspopup="dialog"><span>Bölüm</span><span class="deger" id="bolumDeger">Seç</span><svg class="ok" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg></button>
+  <label class="satir" id="bolumSatiri" hidden><span>Bölüm adı</span><input id="bolumYazi" autocomplete="off" maxlength="60" placeholder="Yaz"></label>
+  <label class="satir"><span>Şifre</span><input id="sifre" type="password" autocomplete="current-password" maxlength="64" placeholder="Yoksa boş bırak"></label>
+ </div>
+ <p class="dipnot">Saklananlar: okul numaran, bölümün, ilk ve son giriş tarihin ve kaç kez girdiğin.</p>
+
+ <button class="hap bekliyor" id="devam" type="submit">Devam</button>
+</form>
+<section class="acik-giris" aria-labelledby="giris-basligi" data-numarasiz>
+ <h2 id="giris-basligi">Atölyeye nasıl girilir?</h2>
+ <p>Üye olmadan girilebilir.</p>
+</section>
+<button class="hap" id="anonim" data-numarasiz type="button">
+ <span class="giris-etiket">Atölyeye gir</span>
+ <span class="giris-kodu" aria-hidden="true"><span class="giris-tur">int</span> main(void) <span class="giris-parantez">{</span><span class="giris-imlec"></span><span class="giris-parantez">}</span></span>
+</button>
+<nav class="ornek-baglantilari" aria-label="Açık C alıştırmaları" data-numarasiz>
+ <a href="ornekler/c-cikti-tahmin-sorulari">C çıktı tahmin soruları</a>
+ <a href="ornekler/c-for-dongusu">C’de for döngüsü</a>
+ <a href="ornekler/c-printf-cikti-tahmini">C’de printf çıktı tahmini</a>
+</nav>
+<p class="kvkk"><a href="kvkk">Kişisel veriler hakkında aydınlatma metni</a></p>
+</main>
+
+<script>
+const girisAraclari=(function(){
+  var onek=location.pathname.indexOf('/algoritma/')===0?'/algoritma':'';
+  var temalar=document.querySelectorAll('[data-tema-sec]');
+  function temaDugmeleri(){
+    var secim=document.documentElement.dataset.tema||'sistem';
+    temalar.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.temaSec===secim)});
+  }
+  temaDugmeleri();
+  temalar.forEach(function(b){b.addEventListener('click',function(){
+    var secim=b.dataset.temaSec;
+    try{localStorage.setItem('aa2:tema',JSON.stringify(secim))}catch(e){}
+    if(secim==='sistem')delete document.documentElement.dataset.tema;
+    else document.documentElement.dataset.tema=secim;
+    temaDugmeleri();
+  })});
+  var hata=document.getElementById('hata');
+  var az=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function ana(){
+    var hedef=onek+'/';
+    if(location.pathname===hedef&&!location.search)location.reload();
+    else location.replace(hedef+location.hash);
+  }
+  function gonder(govde){
+    return fetch(onek+'/api/giris',{method:'POST',headers:{'content-type':'application/json'},credentials:'same-origin',body:JSON.stringify(govde)})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}},function(){return {ok:r.ok,j:null}})});
+  }
+  function olmadi(m){hata.textContent=m||'Giriş yapılamadı, biraz sonra tekrar dene.'}
+  function numaraUnut(){try{localStorage.removeItem('okul-no');localStorage.removeItem('okul-bolum')}catch(e){}}
+  return {az,ana,gonder,olmadi,numaraUnut};
+})();
+
+(function(){
+  if(document.documentElement.dataset.giris==='numarali')return;
+  var {az,ana,gonder,olmadi,numaraUnut}=girisAraclari;
+  var kapi=document.getElementById('kapi'),hata=document.getElementById('hata'),anonim=document.getElementById('anonim');
+  function bitir(m){
+    anonim.disabled=false;
+    anonim.classList.remove('kod-giriyor');
+    anonim.removeAttribute('aria-busy');
+    olmadi(m);
+  }
+  anonim.addEventListener('click',function(){
+    if(anonim.disabled)return;
+    hata.textContent='';anonim.disabled=true;anonim.setAttribute('aria-busy','true');
+    var kodBitis=performance.now()+500;
+    if(!az)anonim.classList.add('kod-giriyor');
+    gonder({anonim:true}).then(function(x){
+      if(!x.ok){bitir(x.j&&x.j.hata);return}
+      numaraUnut();
+      if(az){ana();return}
+      setTimeout(function(){
+        kapi.classList.add('kod-cikis');
+        setTimeout(ana,220);
+      },Math.max(0,kodBitis-performance.now()));
+    }).catch(function(){bitir('Sunucuya bağlanılamadı. İnternetini kontrol et.')});
+  });
+  numaraUnut();
+  if(/[?&]cikis=1/.test(location.search))olmadi('Oturumun kapandı. Yeniden devam edebilirsin.');
+})();
+</script>
+
+<div data-numarali>
+<dialog id="sayfa" aria-labelledby="sayfaBas">
+ <div class="sayfa-bas"><h2 id="sayfaBas">Bölümün</h2><button type="button" class="kapat" id="sayfaKapat">Vazgeç</button></div>
+ <div class="sayfa-liste"><div class="grup" id="bolumler" role="radiogroup" aria-labelledby="sayfaBas"></div></div>
+</dialog>
+
+<script>
+(function(){
+  if(document.documentElement.dataset.giris!=='numarali')return;
+  var {az,ana,gonder,olmadi,numaraUnut}=girisAraclari;
+  var $=function(id){return document.getElementById(id)};
+  var kapi=$('kapi'),numara=$('numara'),no=$('no'),hata=$('hata'),devam=$('devam');
+  var sayfa=$('sayfa'),bolumAc=$('bolumAc'),bolumDeger=$('bolumDeger'),bolumSatiri=$('bolumSatiri'),bolumYazi=$('bolumYazi'),sifre=$('sifre');
+  var yolda=false,bolum='',diger=false;
+  function oku(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function yaz(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+
+  var BOLUMLER=[['Bilgisayar','Bilgisayar Mühendisliği'],['Yazılım','Yazılım Mühendisliği'],['Elektrik-Elektronik','Elektrik-Elektronik Mühendisliği'],['Makine','Makine Mühendisliği'],['İnşaat','İnşaat Mühendisliği'],['Kimya','Kimya Mühendisliği'],['Mekatronik','Mekatronik Mühendisliği'],['Endüstri','Endüstri Mühendisliği'],['Biyomühendislik','Biyomühendislik'],['Metalurji ve Malzeme','Metalurji ve Malzeme Mühendisliği'],['Çevre','Çevre Mühendisliği'],['Diğer','']];
+  function bolumAdi(){return (diger?bolumYazi.value:bolum).replace(/\s+/g,' ').trim()}
+  function bolumYerlestir(b){
+    var bul=BOLUMLER.filter(function(x){return x[1]&&x[1]===b})[0];
+    diger=!bul;bolum=bul?bul[1]:'';
+    bolumDeger.textContent=bul?bul[0]:'Diğer';bolumDeger.classList.add('secili');
+    bolumSatiri.hidden=!diger;
+    [].forEach.call($('bolumler').children,function(c){c.setAttribute('aria-checked',c.getAttribute('data-b')===bolum?'true':'false')});
+    hata.textContent='';hazirMi();
+  }
+  BOLUMLER.forEach(function(x){
+    var d=document.createElement('button');d.type='button';d.className='satir';d.setAttribute('role','radio');d.setAttribute('aria-checked','false');d.setAttribute('data-b',x[1]);
+    var s=document.createElement('span');s.textContent=x[0];d.appendChild(s);
+    d.addEventListener('click',function(){bolumYerlestir(x[1]);kapatSayfa();if(!x[1])setTimeout(function(){bolumYazi.focus()},300)});
+    $('bolumler').appendChild(d);
+  });
+  function kapatSayfa(){
+    if(!sayfa.open)return;
+    if(az){sayfa.close();return}
+    sayfa.classList.add('iniyor');setTimeout(function(){sayfa.classList.remove('iniyor');sayfa.close()},250);
+  }
+  bolumAc.addEventListener('click',function(){no.blur();sayfa.showModal()});
+  $('sayfaKapat').addEventListener('click',kapatSayfa);
+  sayfa.addEventListener('click',function(e){if(e.target===sayfa)kapatSayfa()});
+  sayfa.addEventListener('cancel',function(e){e.preventDefault();kapatSayfa()});
+
+  /* dokuz hane: yeni yazılan rakam yukarıdan bulanık inip oturur */
+  var haneler=[],onceki='';
+  for(var i=0;i<9;i++){var h=document.createElement('div');h.className='hane';h.setAttribute('aria-hidden','true');numara.insertBefore(h,no);haneler.push(h)}
+  function ciz(){
+    var v=no.value;
+    haneler.forEach(function(h,i){
+      h.classList.toggle('sira',i===Math.min(v.length,8));
+      if(v.charAt(i)===onceki.charAt(i))return;
+      h.textContent='';
+      if(v.charAt(i)){var b=document.createElement('b');b.className='yeni';b.textContent=v.charAt(i);h.appendChild(b)}
+    });
+    /* imleç boş hanede durur: dolu hanede ::after rakamı itmesin */
+    if(v.length===9)haneler[8].classList.remove('sira');
+    onceki=v;$('say').textContent=v.length+' / 9';hazirMi();
+  }
+  function hazirMi(){devam.classList.toggle('bekliyor',!(no.value.length===9&&bolumAdi().length>=2))}
+  function sars(){numara.classList.remove('hatali');void numara.offsetWidth;numara.classList.add('hatali');setTimeout(function(){numara.classList.remove('hatali')},900)}
+  no.addEventListener('input',function(){no.value=no.value.replace(/\D/g,'').slice(0,9);hata.textContent='';ciz()});
+  no.addEventListener('focus',function(){numara.classList.add('odak')});
+  no.addEventListener('blur',function(){numara.classList.remove('odak')});
+  bolumYazi.addEventListener('input',function(){hata.textContent='';hazirMi()});
+
+  function git(){if(az){ana();return}kapi.classList.add('cikiyor');setTimeout(ana,300)}
+  function bitir(){yolda=false;devam.classList.remove('yolda');devam.textContent='Devam'}
+
+  $('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=no.value.trim(),b=bolumAdi();
+    if(!/^[0-9]{9}$/.test(n)){olmadi('Okul numaran 9 haneli olmalı.');sars();no.focus();return}
+    if(b.length<2||b.length>60){olmadi(diger?'Bölümünün adını yaz (en az 2 harf).':'Bölümünü seç.');(diger?bolumYazi:bolumAc).focus();return}
+    if(yolda)return;yolda=true;hata.textContent='';devam.textContent='Kontrol ediliyor';devam.classList.add('yolda');
+    gonder({numara:n,bolum:b,sifre:sifre.value||undefined}).then(function(x){
+      bitir();
+      if(!x.ok){
+        olmadi(x.j&&x.j.hata);
+        if(x.j&&x.j.sifre){if(x.j.hata&&x.j.hata.indexOf('yanl')>=0)sifre.value='';setTimeout(function(){sifre.focus()},60)}else sars();
+        return;
+      }
+      yaz('okul-no',n);yaz('okul-bolum',b);numara.classList.add('tamam');setTimeout(git,az?0:350);
+    }).catch(function(){bitir();olmadi('Sunucuya bağlanılamadı. İnternetini kontrol et.')});
+  });
+
+  if(/[?&]cikti=1/.test(location.search))numaraUnut();
+  var kayitli=oku('okul-no'),kayitliBolum=oku('okul-bolum');
+  if(/^[0-9]{9}$/.test(kayitli||''))no.value=kayitli;
+  if(kayitliBolum){bolumYerlestir(kayitliBolum);if(diger)bolumYazi.value=kayitliBolum}
+  if(/[?&]cikis=1/.test(location.search))olmadi('Oturumun kapandı. Numaran izin listesinde değilse hocana haber ver; listedeyse numaranı yeniden yazıp devam et.');
+  ciz();
+  if(matchMedia('(pointer:fine)').matches)no.focus({preventScroll:true});
+})();
+</script>
+</div>
+</body>
+</html>

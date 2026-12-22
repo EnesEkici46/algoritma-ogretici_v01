@@ -1,0 +1,296 @@
+@media (max-width:899px) {
+  .uyg:has(.telefon-kod,.program-ekran,.tahmin-ekran,.sinav,.cikmis,.akis-ekran) main {
+    --kenar: 16px;
+    padding: max(8px, env(safe-area-inset-top)) var(--kenar) calc(152px + env(safe-area-inset-bottom));
+  }
+
+  :is(.program-ekran,.serbest,.tahmin-ekran,.sinav,.cikmis,.akis-ekran) {
+    --telefon-ust: max(8px, env(safe-area-inset-top));
+    --telefon-sekme: calc(74px + env(safe-area-inset-bottom));
+    --telefon-eylem-alt: max(var(--telefon-sekme), var(--telefon-klavye, 0px));
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .program-ekran { --telefon-eylem-alt: env(safe-area-inset-bottom); }
+  .uyg:has(.program-ekran,.telefon-kod) { min-height: 100dvh; }
+  .uyg:has(.program-ekran) main { height: 100dvh; padding-bottom: 0; overflow: hidden; }
+  .uyg:has(.program-ekran) main > .ic { height: 100%; }
+  .program-ekran:not(.telefon-kod) { display: flex; flex-direction: column; height: 100%; }
+  .program-ekran:not(.telefon-kod) > #adimGovde {
+    flex: 1;
+    min-height: 0;
+    margin-inline: -4px;
+    padding: 0 4px calc(70px + env(safe-area-inset-bottom));
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  :is(.program-ekran,.serbest,.tahmin-ekran,.sinav,.cikmis) .kirinti { margin-bottom: 4px; }
+  :is(.program-ekran,.serbest,.tahmin-ekran,.sinav,.cikmis) .kirinti a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: var(--dokun);
+  }
+  :is(.program-ekran,.tahmin-ekran,.sinav,.cikmis) .sinav-bas {
+    display: grid;
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+  :is(.program-ekran,.serbest,.tahmin-ekran,.sinav,.cikmis,.akis-ekran) h1 {
+    font: 750 var(--t-xxl)/1.1 var(--fb);
+  }
+  :is(.program-ekran,.serbest,.tahmin-ekran,.sinav,.cikmis,.akis-ekran) .kart { min-width: 0; border: 1px solid var(--cizgi); }
+  :is(.program-ekran,.serbest,.tahmin-ekran,.sinav,.cikmis) .editor-kart { border-color: var(--ed-cizgi); }
+  :is(.program-ekran,.serbest,.tahmin-ekran,.sinav,.cikmis) .editor-kart:has(.ed-yaz:focus) { border-color: var(--ed-vurgu); }
+  :is(.program-ekran,.serbest,.tahmin-ekran,.sinav,.cikmis,.akis-ekran) .hap {
+    min-height: var(--dokun);
+    min-width: var(--dokun);
+    padding-inline: 12px;
+    white-space: normal;
+    text-align: center;
+  }
+  :is(.program-ekran,.serbest,.tahmin-ekran,.sinav,.cikmis,.akis-ekran) :is(input,textarea,select) { font-size: 16px; }
+  :is(.program-ekran,.serbest,.tahmin-ekran,.sinav,.cikmis) :is(summary,.baglanti,.konsol-temizle,.ed-tus) {
+    min-height: var(--dokun);
+    min-width: var(--dokun);
+  }
+  :is(.program-ekran,.serbest,.tahmin-ekran,.sinav,.cikmis) :is(pre,table) { max-width: 100%; }
+  :is(.program-ekran,.serbest,.tahmin-ekran,.sinav,.cikmis) pre { overflow: auto; }
+  :is(.program-ekran,.serbest,.tahmin-ekran,.sinav,.cikmis) img { max-width: 100%; height: auto; }
+  .program-ekran .kart.anlat { padding: 16px; }
+  .program-ekran .adim-secim { margin-bottom: 10px; }
+
+  /* Soru ve çıktı: aynı içerikleri içeren, kaydırılabilir alt sayfalar. */
+  .telefon-soru {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-height: var(--dokun);
+    margin: 0 0 10px;
+    padding: 0 14px;
+    border: 1px solid var(--cizgi);
+    border-radius: var(--r-ic);
+    background: var(--kart);
+    color: var(--yazi);
+    font-size: var(--t-s);
+    text-align: start;
+  }
+  .telefon-soru span { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+  .telefon-soru svg { color: var(--mavi); }
+  .telefon-sayfa[open] {
+    --telefon-sayfa-alt: max(var(--telefon-klavye, 0px), 0px);
+    position: fixed;
+    inset: auto 0 var(--telefon-sayfa-alt) 0;
+    display: flex;
+    flex-direction: column;
+    width: min(100%, 580px);
+    max-width: none;
+    max-height: min(86dvh, calc(var(--telefon-gorunen, 100dvh) - 16px));
+    margin: 0 auto;
+    padding: 0;
+    border: 1px solid var(--cizgi);
+    border-bottom: 0;
+    border-radius: var(--r-kart) var(--r-kart) 0 0;
+    background: var(--zemin);
+    color: var(--yazi);
+    overflow: hidden;
+  }
+  .telefon-sayfa::backdrop { background: rgba(0,0,0,.35); }
+  .telefon-sayfa > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--cizgi);
+    background: var(--kart);
+  }
+  .telefon-sayfa h2 { margin: 0; font-size: var(--t-l3); }
+  .telefon-sayfa-ic {
+    display: grid;
+    gap: 10px;
+    min-height: 0;
+    padding: 14px 16px max(16px, env(safe-area-inset-bottom));
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .telefon-sayfa-ic > .hap { justify-content: flex-start; }
+  .telefon-sayfa .terminal { min-height: 110px; max-height: none; }
+  .telefon-sayfa .terminal .cikti { max-height: none; }
+  .telefon-sayfa .term-gir {
+    min-height: var(--dokun);
+    min-width: var(--dokun);
+    max-width: 100%;
+    padding-inline: 6px;
+    border: 1px solid var(--ed-cizgi);
+    border-radius: var(--r-ic);
+    background: var(--ed-ust);
+  }
+  .telefon-sayfa .term-gir:focus { border-color: var(--ed-vurgu); }
+  body:has(.telefon-sayfa[open]) { overflow: hidden; }
+
+  /* Kod çalışma alanı: görünür yüksekliği editöre, iki satırı eylemlere ayır. */
+  .uyg:has(.telefon-kod) main { --kenar: 8px; padding-bottom: 0; }
+  .uyg:has(.program-ekran.telefon-kod) main { --kenar: 16px; }
+  .program-ekran.telefon-kod #adimGovde { margin-inline: -8px; }
+  .telefon-kod {
+    --telefon-kod-alt: calc(114px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    height: calc(var(--telefon-gorunen, 100dvh) - var(--telefon-ust) - var(--telefon-kod-alt));
+  }
+  .serbest.telefon-kod > * + * { margin-top: 0; }
+  .serbest.telefon-kod > .bas { margin-bottom: 10px; }
+  .telefon-kod > .bas .alt-baslik { display: none; }
+  .telefon-kod .sinav-bas h1 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .telefon-kod .sinav-bas p { font-size: var(--t-xs); }
+  .telefon-kod .not-serit { margin: 0 0 8px; padding: 8px 12px; }
+  .telefon-kod.telefon-klavye-acik:has(.ed-yaz:focus) > :is(.kirinti,.sinav-bas,.bas,.adim-secim,.not-serit) { display: none; }
+  .telefon-kod.telefon-klavye-acik .editor-kart:has(.ed-yaz:focus) > .ed-ust { display: none; }
+  .telefon-kod.telefon-klavye-acik { --telefon-kod-alt: 114px; }
+  .telefon-kod #adimGovde,
+  .telefon-kod #adimGovde > .ders,
+  .telefon-kod #adimGovde .sinav-sag,
+  .telefon-kod #adimGovde .editor-kart,
+  .telefon-kod > .editor-kart {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    min-width: 0;
+    gap: 0;
+  }
+  .telefon-kod :is(.editor-kart > .ed-ust,.telefon-soru) { flex: none; }
+  .telefon-kod .ed-ust .ed-sekme { display: block; line-height: 36px; padding-inline: 10px; }
+  .telefon-kod .ed-ust .ed-rozet { display: none; }
+  .telefon-kod .editor-alan { flex: 1; min-height: 0; }
+  :is(.telefon-kod,.cikmis,.sinav) .editor-alan {
+    --telefon-ed-sol: calc(3ch + 16px);
+    font: 16px/1.6 var(--fm);
+    overflow: hidden;
+  }
+  :is(.cikmis,.sinav) .editor-alan { height: clamp(240px, 44dvh, 480px); }
+  :is(.telefon-kod,.cikmis,.sinav) .editor-alan pre.kod {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: max-content;
+    min-width: 100%;
+    min-height: 0 !important;
+    max-width: none;
+    font: inherit;
+    overflow: visible;
+    transform: translate(var(--ed-kay-x, 0px), var(--ed-kay-y, 0px));
+  }
+  :is(.telefon-kod,.cikmis,.sinav) .editor-alan pre.kod span.s::before {
+    width: calc(var(--telefon-ed-sol) - 6px);
+    padding-right: 4px;
+  }
+  :is(.telefon-kod,.cikmis,.sinav) .editor-alan textarea {
+    height: 100% !important;
+    padding-left: var(--telefon-ed-sol);
+    overflow: auto;
+    scrollbar-width: thin;
+  }
+  .telefon-kod-eylemler,
+  .telefon-semboller {
+    position: fixed;
+    inset-inline: 0;
+    z-index: 10;
+    margin: 0;
+    background: var(--kart);
+    border-top: 1px solid var(--cizgi);
+  }
+  .telefon-kod-eylemler {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    bottom: var(--telefon-klavye, 0px);
+    padding: 6px 12px max(8px, env(safe-area-inset-bottom));
+  }
+  .telefon-klavye-acik .telefon-kod-eylemler { padding-bottom: 8px; }
+  .telefon-kod-eylemler .hap { flex: 1; font-size: var(--t-s); }
+  .telefon-kod-eylemler .hap:last-child { flex: 0 1 auto; }
+  .telefon-semboller {
+    display: flex;
+    gap: 4px;
+    bottom: calc(var(--telefon-klavye, 0px) + 51px + max(8px, env(safe-area-inset-bottom)));
+    padding: 4px 12px;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+  }
+  .telefon-semboller::-webkit-scrollbar { display: none; }
+  .telefon-klavye-acik .telefon-semboller { bottom: calc(var(--telefon-klavye, 0px) + 59px); }
+  .telefon-semboller button {
+    flex: none;
+    min-width: var(--dokun);
+    height: var(--dokun);
+    padding: 0 8px;
+    border: 1px solid var(--cizgi);
+    border-radius: var(--r-ic);
+    background: var(--zemin);
+    font: 16px var(--fm);
+    touch-action: pan-x;
+  }
+  :is(.telefon-semboller button,.telefon-soru):active { background: var(--kart-ic); }
+  .telefon-semboller button:focus-visible { outline-offset: -3px; }
+
+  /* Diğer çalışma ekranlarında araçlar, sekme çubuğunun üzerinde kalır. */
+  .telefon-ana-eylem {
+    position: fixed;
+    inset: auto 12px var(--telefon-eylem-alt) 12px;
+    z-index: 9;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 6px;
+    margin: 0 !important;
+    padding: 6px;
+    border: 1px solid var(--cizgi);
+    border-radius: var(--r-kart);
+    background: var(--kart);
+  }
+  .telefon-ana-eylem .hap { flex: 1; font-size: var(--t-s); }
+  :is(#tahminSonuc,#mcSonuc,#kodSonuc,#cikmisSonuc,.akis-terminal,.akis-girdi) {
+    scroll-margin-bottom: calc(var(--telefon-eylem-alt) + 64px);
+  }
+  .sinav-cubuk { margin-bottom: 12px; }
+  .sinav-mc { padding: 16px; }
+  .sinav-siklar { gap: 0; border: 1px solid var(--cizgi); border-radius: var(--r-ic); overflow: hidden; }
+  .sinav-sik { border: 0; border-radius: 0; }
+  .sinav-sik + .sinav-sik { border-top: 1px solid var(--cizgi); }
+  .sinav-sik:focus-visible { outline-offset: -3px; }
+  .tahmin-ekran .izle-govde { gap: 12px; }
+  .tahmin-ekran #thKod pre { max-height: 40dvh; }
+  :is(.tahmin-ekran,.serbest) .karsilastir { grid-template-columns: minmax(0,1fr); }
+  :is(.tahmin-ekran,.serbest) .izle-kontrol { justify-content: flex-start; }
+  .akis-ekran { gap: 12px; }
+  .akis-palet {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    padding-block: 4px;
+  }
+  .akis-palet .hap { flex: none; }
+  .akis-palet .hap:focus-visible { outline-offset: -3px; }
+  .akis-tuval { height: clamp(260px, 46dvh, 480px); }
+  .akis-tuval .akis-dugum-hedef { stroke-width: 44px; }
+  .akis-ekran:not(:has(.akis-sonuc:not([hidden]) .akis-kod-tuslari:not([hidden]))) .akis-cevir {
+    position: fixed;
+    inset: auto 18px calc(var(--telefon-eylem-alt) + 6px) 18px;
+    z-index: 9;
+  }
+  .akis-sonuc { scroll-margin-bottom: calc(var(--telefon-eylem-alt) + 62px); }
+}
+
+/* .ders masaüstünde align-items:start: telefonda kod kartı tam genişlik olsun */
+@media(max-width:899px){.telefon-kod #adimGovde>.ders{align-items:stretch}}
